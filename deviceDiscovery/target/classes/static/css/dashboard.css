@@ -1,0 +1,63 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+.title {
+    text-align: center;
+    padding: 20px;
+    background: #007bff;
+    color: white;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.status.up {
+    color: green;
+    font-weight: bold;
+}
+
+.status.down {
+    color: red;
+    font-weight: bold;
+}
+
+.metric {
+    margin-top: 15px;
+}
+
+.bar {
+    background: #ddd;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+}
+
+.cpu {
+    background: #ff5733;
+}
+
+.memory {
+    background: #28a745;
+}
+
+.disk {
+    background: #ffc107;
+}

@@ -1,0 +1,60 @@
+<div th:replace="~{layout :: main-layout(~{::section})}">
+    <section>
+        <style>
+            /* Custom Bright Risk Badges */
+            .risk-badge {
+                padding: 6px 14px;
+                border-radius: 50px;
+                font-size: 11px;
+                font-weight: 800;
+                color: #ffffff; /* Explicitly white */
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-high-risk { 
+                background-color: #d31d1d; /* Deep, bright red */
+                border: 1px solid #9b1111;
+            }
+            .bg-monitoring { 
+                background-color: #f39c12; /* Bright orange */
+                border: 1px solid #d68910;
+            }
+        </style>
+
+        <h1>🧠 AI Predictive Analysis</h1>
+        
+        <div class="card-container">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 2px solid #eee;">
+                        <th style="padding: 15px;">Target Device</th>
+                        <th>Current RAM</th>
+                        <th>Trend</th>
+                        <th>Predicted Exhaustion</th>
+                        <th>Risk Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${predictions}" style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 15px;">
+                            <strong th:text="${p.deviceName}"></strong><br>
+                            <small th:text="${p.ipAddress}"></small>
+                        </td>
+                        <td th:text="${p.currentUsage} + '%'"></td>
+                        <td th:style="${p.slope > 0 ? 'color: #e74c3c; font-weight: bold;' : 'color: #27ae60;'}" 
+                            th:text="${p.slope > 0 ? '+' : ''} + ${#numbers.formatDecimal(p.slope, 1, 2)} + '% /min'">
+                        </td>
+                        <td th:text="${p.minutesRemaining > 1440 ? 'Stable' : p.minutesRemaining + ' mins'}"></td>
+                        <td>
+                            <span class="risk-badge" 
+                                  th:classappend="${p.minutesRemaining < 60 ? 'bg-high-risk' : 'bg-monitoring'}"
+                                  th:text="${p.minutesRemaining < 60 ? 'HIGH RISK' : 'MONITORING'}">
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
